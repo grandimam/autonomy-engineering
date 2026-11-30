@@ -18,4 +18,4 @@ Each pattern should document its problem, prerequisites, mechanism, invariants, 
 | Feedback-driven scheduling | Convert observations into new work |
 | Human approval gates | Bound authority and preserve accountability |
 
-**Status:** These are candidates, not finished pattern guides and not claims about any particular published system. The [Performance Factory reconstruction](../case-studies/openai-performance-factory/reconstruction.md) provides an initial design for testing several of them.
+**Status:** These are candidates, not finished pattern guides and not claims about any particular published system. The [Performance Factory reconstruction](../case-studies/openai-performance-factory/reconstruction.md) and [Minimal Factory](../implementations/minimal-factory/README.md) provide a local implementation for testing several of them. The [teaching syllabus](../syllabus/README.md) supplies related lessons and failure experiments.

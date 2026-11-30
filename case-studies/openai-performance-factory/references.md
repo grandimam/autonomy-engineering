@@ -4,7 +4,7 @@
 
 Okay Zed and Cyrus Forbes. [How OpenAI’s Performance Factory keeps ChatGPT fast](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/). OpenAI, November 19, 2026. Inspected November 22, 2026, Asia/Dubai.
 
-Use this publication as evidence for the [source summary](source/summary.md). The [reconstruction](reconstruction.md) and [tradeoff analysis](tradeoffs.md) are original design proposals, not additional primary sources.
+Use this publication as evidence for the [source summary](source/summary.md). The [reconstruction](reconstruction.md) and [tradeoff analysis](tradeoffs.md) describe our educational design, not additional primary evidence about OpenAI's internals.
 
 ## Visual sources
 

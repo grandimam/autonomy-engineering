@@ -22,4 +22,4 @@ The following are design questions, not documented implementation facts:
 | Which version of a workflow governs existing tasks? | Deploying new definitions must not silently reinterpret old state. |
 | How are budgets and deadlines enforced? | A loop needs explicit stopping conditions. |
 
-This study does not establish the production database, queue, transaction isolation, lease protocol, event delivery guarantees, or recovery timings. The [reconstruction proposal](reconstruction.md) chooses explicit answers for an educational system; these should not be read as reverse-engineered OpenAI internals.
+This study does not establish the production database, queue, transaction isolation, lease protocol, event delivery guarantees, or recovery timings. The [local reconstruction](reconstruction.md) chooses explicit answers for an educational system; these should not be read as reverse-engineered OpenAI internals.

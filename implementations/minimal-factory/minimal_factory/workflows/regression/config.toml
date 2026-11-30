@@ -1,0 +1,43 @@
+name = "regression"
+version = "1"
+initial = "investigating"
+max_failures = 3
+
+[states.investigating]
+kind = "work"
+prompt = "work/investigating.md"
+transitions = ["challenging"]
+
+[states.challenging]
+kind = "work"
+prompt = "work/challenging.md"
+transitions = ["proposing_fix"]
+
+[states.proposing_fix]
+kind = "work"
+prompt = "work/proposing_fix.md"
+transitions = ["awaiting_review"]
+action = "pull_request"
+
+[states.awaiting_review]
+kind = "wait"
+source = "manual"
+event = "review_approved"
+next = "awaiting_deployment"
+
+[states.awaiting_deployment]
+kind = "wait"
+source = "manual"
+event = "deployed"
+next = "verifying"
+
+[states.verifying]
+kind = "work"
+prompt = "work/verifying.md"
+transitions = ["resolved"]
+
+[states.resolved]
+kind = "terminal"
+
+[states.stopped]
+kind = "terminal"

@@ -1,6 +1,6 @@
 # Reconstruction tradeoffs
 
-This analysis applies to the [proposed local implementation](reconstruction.md). It does not assert which technologies or protocols OpenAI uses.
+This analysis applies to the [local reconstruction](reconstruction.md). It does not assert which technologies or protocols OpenAI uses. Its [tests](../../implementations/minimal-factory/tests/test_factory.py) cover recovery and event ordering; throughput measurements and real integrations remain further work.
 
 | Choice | Benefit | Cost or failure risk | How to assess it |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ This analysis applies to the [proposed local implementation](reconstruction.md).
 
 ## Keep scheduling and side effects separate
 
-The difficult boundary in this proposal is a remote action whose result is unknown after a process failure. For example, a request might succeed remotely just before the local process stops recording its response. Repeating the request blindly is unsafe for correctness, even if local task updates are perfectly serialized.
+The difficult boundary in a future integration is a remote action whose result is unknown after a process failure. For example, a request might succeed remotely just before the local process stops recording its response. Repeating the request blindly is unsafe for correctness, even if local task updates are perfectly serialized.
 
 Give each logical action a durable identifier before attempting it. Prefer a remote API that accepts that identifier, or reconcile the remote resource before retrying. If neither is possible, expose the uncertain outcome instead of claiming exactly-once execution.
 

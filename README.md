@@ -1,127 +1,200 @@
-<p align="center"><sub>AN OPEN FIELD GUIDE TO BUILDING AUTONOMOUS SYSTEMS</sub></p>
+<p align="center">
+  <img src="assets/autonomy-engineering.svg" alt="Autonomy Engineering — build systems that keep working" width="100%">
+</p>
 
-<h1 align="center">Autonomy Engineering</h1>
+<p align="center">
+  <strong>A field guide to reliable autonomous systems.</strong><br>
+  Engineering fundamentals. Production case studies. Code you can break and understand.
+</p>
 
-<p align="center"><strong>Understand the mechanism. Build it yourself. Break it deliberately. Prove it recovers.</strong><br/>Engineering explanations, real-world architecture studies, runnable experiments, and end-to-end missions.</p>
+<p align="center">
+  <a href="syllabus/README.md"><img src="https://img.shields.io/badge/core_lessons-61-64D8C0?style=flat-square&amp;labelColor=172332" alt="61 core lessons"></a>
+  <a href="syllabus/README.md#curriculum-map"><img src="https://img.shields.io/badge/disciplines-05-AEA4FF?style=flat-square&amp;labelColor=172332" alt="5 disciplines"></a>
+  <a href="implementations/minimal-factory/README.md"><img src="https://img.shields.io/badge/lab-runnable-64D8C0?style=flat-square&amp;labelColor=172332" alt="Runnable local lab"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/original_work-MIT-C6D0DB?style=flat-square&amp;labelColor=172332" alt="Original work licensed under MIT"></a>
+</p>
 
-<p align="center"><a href="#start-here">Start here</a> · <a href="#the-learning-path">Learning path</a> · <a href="#missions">Missions</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<p align="center">
+  <a href="#choose-your-starting-point">Start here</a> &nbsp; / &nbsp;
+  <a href="#the-learning-path">Learning path</a> &nbsp; / &nbsp;
+  <a href="#run-the-first-system">Run the lab</a> &nbsp; / &nbsp;
+  <a href="#inside-a-production-system">Case study</a> &nbsp; / &nbsp;
+  <a href="#from-capabilities-to-missions">Missions</a> &nbsp; / &nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
 ---
 
-## Beyond the agent loop
+Software that acts needs durable state, clear authority, bounded resources, and evidence that the work succeeded. This repository explores how those pieces fit together—from a worker recovering after a crash to an agent deciding whether it has enough evidence to finish.
 
-A successful agent demo is not the same as an autonomous system. Systems that pursue objectives over time must decide what work matters, persist progress, coordinate execution, evaluate outcomes, recover from failure, and know when a human must intervene.
+The working thesis: **as software generation becomes cheaper, more of the engineering challenge moves to executing, coordinating, securing, and verifying autonomous workloads.**
 
-**Autonomy engineering** is the engineering discipline of building systems that can pursue objectives over time, make decisions, execute actions, evaluate outcomes, and recover from failures with bounded human intervention.
+## Choose your starting point
 
-This is **not an awesome list** or a directory of agent frameworks. It is an open, implementation-oriented field guide. We study mechanisms independently of products and vendors, reconstruct them in small programs, test their failure modes, and combine them into useful autonomous operations.
-
-> The standard: don't just explain how an autonomous system works. Build the smallest version that proves the mechanism, break it deliberately, and demonstrate how it recovers.
-
-## Start here
-
-### 01 / OpenAI Performance Factory
-
-Our first [case study](case-studies/openai-performance-factory/README.md) investigates the [published Performance Factory architecture](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/): event-driven work, configurable workflows, persistent tasks, dispatch, and verification.
-
-[Read the case study](case-studies/openai-performance-factory/README.md) · [Architecture questions](case-studies/openai-performance-factory/architecture.md) · [Reconstruction proposal](case-studies/openai-performance-factory/reconstruction.md) · [Tradeoffs](case-studies/openai-performance-factory/tradeoffs.md)
-
-![OpenAI's published Performance Factory architecture](case-studies/openai-performance-factory/diagrams/orchestrator-architecture.webp)
-
-<sub>Original figure: OpenAI. [Source and attribution](case-studies/openai-performance-factory/source/README.md).</sub>
-
-**Current status:** one evidence-backed case study and a design proposal. No runnable reconstruction has been published yet. Proposed mechanisms are teaching designs, not claims about OpenAI's private implementation.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <sub>01 &nbsp; / &nbsp; LEARN</sub>
+      <h3>Build the foundations</h3>
+      <p>A complete teaching guide with explanations, labs, worked examples, and mastery checks.</p>
+      <a href="syllabus/README.md"><strong>Explore the syllabus →</strong></a>
+    </td>
+    <td width="33%" valign="top">
+      <sub>02 &nbsp; / &nbsp; BUILD</sub>
+      <h3>Run a small system</h3>
+      <p>Follow persistent work through dispatch, event waits, failure, and recovery.</p>
+      <a href="implementations/minimal-factory/walkthrough.md"><strong>Open the walkthrough →</strong></a>
+    </td>
+    <td width="33%" valign="top">
+      <sub>03 &nbsp; / &nbsp; INVESTIGATE</sub>
+      <h3>Study the real thing</h3>
+      <p>Inspect published architecture, trace the evidence, and challenge a reconstruction.</p>
+      <a href="case-studies/openai-performance-factory/README.md"><strong>Read the case study →</strong></a>
+    </td>
+  </tr>
+</table>
 
 ## The learning path
 
-Each area asks four questions: **What is it? Why does it exist? How can I build it? How do I prove it works?**
+Five disciplines, connected through one cumulative project: a service that accepts a goal, coordinates work, invokes tools, checks authority, and verifies the outcome.
 
-| Capability | What you learn to engineer |
-| --- | --- |
-| 01. Objectives & planning | Translate desired outcomes into actionable work |
-| 02. Events & triggers | Decide when work starts, resumes, or repeats |
-| 03. Tasks & workflows | Persist work and enforce valid transitions |
-| 04. Execution & runtimes | Execute agents and tools with bounded authority |
-| 05. State & memory | Preserve execution history and relevant context |
-| 06. Verification & evaluation | Establish whether the intended outcome was achieved |
-| 07. Feedback & adaptation | Turn observed results into subsequent work |
-| 08. Reliability & recovery | Survive crashes, retries, duplicates, and partial failures |
-| 09. Human oversight | Escalate uncertainty and require approvals when necessary |
-| 10. Autonomous operations | Assemble the capabilities into ongoing systems |
+| | Discipline | The question you learn to answer | Lessons |
+| :--- | :--- | :--- | :---: |
+| **01** | [**Distributed Systems**](syllabus/01-distributed-systems.md) | What remains true when processes disagree or messages fail? | 10 |
+| **02** | [**Execution & Orchestration**](syllabus/02-execution-and-orchestration.md) | How does work continue correctly across time and failure? | 11 |
+| **03** | [**LLM Infrastructure**](syllabus/03-llm-infrastructure.md) | How do memory, scheduling, and routing shape inference? | 12 |
+| **04** | [**Agentic Engineering**](syllabus/04-agentic-engineering.md) | How do model outputs become useful, controlled action? | 13 |
+| **05** | [**Autonomous Systems**](syllabus/05-autonomous-systems.md) | How do we grant bounded autonomy and establish its outcomes? | 15 |
 
-This is a [curriculum outline](concepts/README.md), **not** a claim that all chapters are complete. We publish substantive explanations and working examples incrementally.
+Each lesson connects an explanation to an experiment, a failure case, and a standard for demonstrating understanding. The guide also includes five foundation lessons, five exams with answer guidance, and six project milestones.
 
-## How a topic becomes an engineering capability
+**Plan your study:** [Entry diagnostic](syllabus/00-foundations.md) · [Study schedule](syllabus/07-study-method.md) · [Cumulative project](syllabus/06-cumulative-project.md) · [Assessments](syllabus/08-assessment.md) · [Progress tracker](syllabus/10-coverage-and-progress.md)
 
-**Concept → Pattern → Implementation → Experiment → Application**
+<details>
+<summary><strong>How much time should I plan for?</strong></summary>
 
-For example, *durable task dispatch*:
+The core path is estimated at **560–800 focused hours**, with up to 60 hours of preparation according to the diagnostic. The reference schedule spans 68 core weeks at about ten hours per week. These are planning estimates; use the mastery checks to decide when to advance.
 
-1. **Concept:** Why must work survive independently of the agent processing it?
-2. **Pattern:** State machines, task claims, leases, fencing tokens, and idempotency.
-3. **Implementation:** A small persistent dispatcher built with Python and SQLite.
-4. **Experiment:** Kill the worker, replay an event, expire a lease, and reject a stale result.
-5. **Application:** Use the dispatcher in a recurring autonomous mission.
+Prioritize transferable fundamentals, inspect production systems, and connect the labs to engineering problems in your own work. Study adjacent subjects when a concrete problem calls for them.
 
-Examples should remain understandable without adopting a particular agent framework. Code must distinguish deterministic simulations from live integrations.
+</details>
+
+## Run the first system
+
+**Minimal Factory** is a small teaching implementation of durable coordination: a SQLite task tracker, configurable workflows, an orchestrator, and a replaceable execution unit.
+
+Requires **Python 3.11+**. No runtime dependencies or credentials are needed for the demo.
+
+```sh
+git clone https://github.com/grandimam/autonomy-engineering.git
+cd autonomy-engineering/implementations/minimal-factory
+python3 -m minimal_factory demo
+```
+
+```text
+investigate → challenge → propose a fix → wait for review
+                                               ↓
+   resolved ← verify recovery ← wait for deployment
+```
+
+Persistence and coordination are implemented. Findings, pull requests, and deployments are simulated fixtures. The lab makes the recovery mechanics visible without requiring external integrations.
+
+| Break it | What to inspect |
+| :--- | :--- |
+| Deliver the same input twice. | One logical task survives duplicate delivery. |
+| Stop a worker after it claims work. | The task becomes eligible again after lease expiry. |
+| Resume a stale worker. | Its result cannot overwrite its replacement. |
+| Deliver an event before the wait exists. | Recorded history lets the later wait find it. |
+| Propose an invalid transition. | The coordinator enforces the workflow. |
+
+<details>
+<summary><strong>Run every failure scenario and the test suite</strong></summary>
+
+From `implementations/minimal-factory`:
+
+```sh
+python3 -m minimal_factory demo --scenario all
+python3 -m unittest discover -s tests -v
+```
+
+For individual steps, persistent databases, and saved evidence, follow the [walkthrough](implementations/minimal-factory/walkthrough.md). See the [implementation guide](implementations/minimal-factory/README.md) for guarantees, limits, and the execution-unit interface.
+
+</details>
+
+## Inside a production system
+
+### Case study 001 · OpenAI Performance Factory
+
+Study the system described in [OpenAI's engineering article](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/): inspect the published architecture, follow the evidence, and explore coordination through an original local reconstruction.
+
+[**Read the study →**](case-studies/openai-performance-factory/README.md) &nbsp; [Architecture](case-studies/openai-performance-factory/architecture.md) · [Reconstruction](case-studies/openai-performance-factory/reconstruction.md) · [Tradeoffs](case-studies/openai-performance-factory/tradeoffs.md)
+
+<details>
+<summary><strong>View the published architecture</strong></summary>
+
+<p>
+  <a href="case-studies/openai-performance-factory/architecture.md">
+    <img src="case-studies/openai-performance-factory/diagrams/orchestrator-architecture.webp" alt="OpenAI's published Performance Factory architecture" width="100%">
+  </a>
+</p>
+
+Original figure: **OpenAI**. [Source and capture notes](case-studies/openai-performance-factory/source/README.md) · [Full visual gallery](case-studies/openai-performance-factory/diagrams/README.md)
+
+</details>
+
+The study separates published facts from interpretation and implementation choices. The reconstruction is teaching code; its schemas and protocols are not claims about OpenAI's internals.
+
+## How we study a system
+
+**Observe → Explain → Reconstruct → Challenge**
+
+Start with a primary source. Identify the components, assumptions, and unanswered questions. Build the smallest implementation that exposes the mechanism. Then test it against duplicate inputs, lost workers, stale results, and uncertain outcomes.
+
+> What makes this system keep working after the first successful demo?
 
 ## Explore the repository
 
-| Section | Purpose | Current state |
-| --- | --- | --- |
-| [Concepts](concepts/README.md) | Understand foundational ideas | Curriculum outlined |
-| [Patterns](patterns/README.md) | Reuse mechanisms across systems | Candidates outlined |
-| [Case studies](case-studies/README.md) | Investigate real systems and their evidence | First study published |
-| [Implementations](implementations/README.md) | Run and test the mechanisms | First implementation planned |
-| [Missions](missions/README.md) | Combine capabilities to pursue real objectives | First mission proposed |
-| [Resources](resources/README.md) | Inspect primary sources and provenance | First source indexed |
+| Area | What you will find |
+| :--- | :--- |
+| [**Syllabus**](syllabus/README.md) | The complete teaching guide, exercises, assessments, and progress tracker. |
+| [**Case studies**](case-studies/README.md) | Evidence, architecture, and analysis. The first study covers Performance Factory. |
+| [**Implementations**](implementations/README.md) | Runnable teaching systems. Start with Minimal Factory. |
+| [**Missions**](missions/README.md) | End-to-end applications of the mechanisms. Discover and build is the first proposed mission. |
+| [**Concepts**](concepts/README.md) | A topic outline for explanations shared across studies. |
+| [**Patterns**](patterns/README.md) | Candidate coordination and recovery patterns to investigate. |
+| [**Reading list**](syllabus/09-primary-sources.md) | Papers, official documentation, and a purpose for each reading. |
+| [**Source index**](resources/README.md) | Publications supporting the case studies. |
 
-## Missions
+## From capabilities to missions
 
-A **mission** is an end-to-end autonomous operation that combines triggers, decisions, execution, evaluation, feedback, and human oversight around an objective.
+**Concept → Pattern → Implementation → Experiment → Application**
 
-Our [first proposed mission](missions/discover-and-build/README.md) is to monitor software discovery sources, identify interesting opportunities, investigate products, build original alternatives, and evaluate whether they provide value. This is a proposed design, **not** an operating autonomous product factory.
+The five disciplines develop the engineering foundation. The [capability map](concepts/README.md) connects that knowledge to objectives, triggers, durable work, execution, memory, verification, feedback, recovery, oversight, and autonomous operations.
 
-Missions are where the handbook's mechanisms become practical. Full products belong in their own repositories; this repository documents the reusable autonomy mechanisms and evidence from their use.
+A **mission** combines those capabilities around an objective over time. The first proposed mission, [Discover and build](missions/discover-and-build/README.md), follows software opportunities from public evidence through research, an approved product direction, original implementation, and evaluation of usefulness.
 
-## First implementation milestone
+**Status: proposed.** The mission is not an operating product factory. Minimal Factory provides a runnable coordination exercise; live discovery, product building, and outcome feedback remain further work. Substantial products belong in their own repositories, with reusable mechanisms and evidence documented here.
 
-The first vertical slice will extend the Performance Factory reconstruction:
+<details>
+<summary><strong>How this connects to Jove and Grandimam</strong></summary>
 
-1. Ingest an event without creating duplicate logical work.
-2. Create a durable task using a versioned workflow definition.
-3. Claim and dispatch the task; recover after a process crash.
-4. Validate proposed state transitions and reject stale workers.
-5. Evaluate an outcome and generate follow-up work when appropriate.
-6. Run the full loop locally with reproducible fault-injection tests.
+| Layer | Role |
+| :--- | :--- |
+| **Autonomy Engineering** | The knowledge layer: a field guide useful across tools and vendors. |
+| **Jove** | A potential execution layer that can apply the mechanisms. The guide remains useful without it. |
+| **Grandimam** | The application and public content layer: original products, engineering experiments, and documented outcomes. |
 
-[Read the implementation plan](implementations/README.md). Until code and tests are published, this is a roadmap rather than a completed capability.
+An investigation can become an explanation, a runnable experiment, a technical video, or a component in a product. Measure technical and business outcomes separately; generating code is one step in that process.
 
-## How this relates to Grandimam and Jove
+</details>
 
-**Autonomy Engineering is the knowledge layer:** a tool-agnostic field guide to understanding and building reliable autonomous systems.
+## Contribute
 
-**Jove is a potential implementation layer:** an autonomous execution system that can apply these ideas. The handbook should remain useful without Jove.
-
-**Grandimam is the application and public content layer:** experiments, original products, and documented attempts to independently build alternatives to venture-backed software. The aim is to demonstrate outcomes, not merely generate code.
-
-An investigation can become a written explanation, a runnable experiment, a technical video, and ultimately a component in a real product. Technical claims should remain evidence-based, and business outcomes should be measured rather than assumed.
-
-## How we study systems
-
-1. **Observe:** Start with primary sources and record provenance.
-2. **Explain:** Separate published facts, supported inferences, and open questions.
-3. **Reconstruct:** Implement the smallest mechanism that exposes the important decisions.
-4. **Challenge:** Test duplicates, crashes, stale results, partial failures, and invalid transitions.
-5. **Apply:** Integrate proven capabilities into an end-to-end mission.
-6. **Evaluate:** Report what worked, what failed, and what remains uncertain.
-
-## Contributing
-
-We value primary-source investigations, precise explanations, minimal working implementations, fault-injection tests, and reproducible mission reports. A well-supported mechanism is worth more than a long list of links.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for evidence standards and contribution requirements.
+Bring a useful primary source, a clearer explanation, a counterexample, or a small experiment that exposes how a system behaves. The [contribution guide](CONTRIBUTING.md) covers evidence, source capture, and implementation standards.
 
 ---
 
-<p align="center"><strong>Read deeply. Build carefully. Make the mechanisms visible.</strong><br/><sub>Original contributions: <a href="LICENSE">MIT</a></sub></p>
+<p align="center">
+  <strong>Understand the mechanism. Test the guarantee.</strong><br>
+  <sub>Original work is <a href="LICENSE">MIT licensed</a>. Referenced publications and third-party visuals retain their respective rights.</sub>
+</p>

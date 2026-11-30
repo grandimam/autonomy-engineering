@@ -2,25 +2,24 @@
 
 Implementations make the handbook executable: small programs that expose one mechanism clearly and test how it behaves under failure.
 
-**Current status:** No runnable implementation has been published yet.
+## Available now
 
-## First milestone: minimal autonomous coordinator
+| Implementation | What you can run |
+| --- | --- |
+| [Minimal Factory](minimal-factory/README.md) | A SQLite task tracker, configurable workflows, an orchestrator with dispatch and subscriptions, and a simulated execution unit. |
 
-Build on the [Performance Factory reconstruction proposal](../case-studies/openai-performance-factory/reconstruction.md), starting with a single process, SQLite, deterministic workers, and an injected clock. Do not require an LLM, external queue, or cloud account to understand the initial example.
+Start with the [walkthrough](minimal-factory/walkthrough.md) to create a task, advance it across separate processes, deliver review and deployment events, and recover an interrupted execution. The demos and tests exercise duplicate inputs, stale workers, early events, invalid transitions, and retry limits.
 
-Planned stages:
+The [Performance Factory reconstruction](../case-studies/openai-performance-factory/reconstruction.md) explains the design. Agent findings and external actions are fixtures; the persistence and coordination mechanisms are implemented and tested locally.
 
-1. **Event ingestion:** Deduplicate events and create intended work once.
-2. **Workflow transitions:** Persist task state and reject invalid changes.
-3. **Durable dispatch:** Claim tasks with leases and fencing tokens.
-4. **Agent boundary:** Accept worker proposals only after coordinator validation.
-5. **Evaluation and feedback:** Record outcomes and create justified follow-up work.
-6. **End-to-end test:** Restart the process mid-flight and demonstrate recovery.
+## First milestone and next steps
+
+The initial coordinator implements deduplicated inputs, pinned workflow definitions, durable claims, validated worker proposals, event subscriptions, and crash recovery. Its ownership checks protect local task state; they do not make external effects transactional or fence an unrelated service.
+
+Real evidence evaluation, live tool integrations, feedback-generated follow-up work, wait deadlines, and additional review cycles remain extensions. Use the [cumulative project](../syllabus/06-cumulative-project.md) to develop those capabilities incrementally.
 
 ## Definition of done
 
 An implementation must have a runnable README, pinned or declared dependencies, executable code, automated checks, and repeatable failure demonstrations. Show duplicate delivery, worker crashes, stale results, invalid transitions, and retry exhaustion where applicable. Distinguish simulated behavior from real integrations and document known limitations.
 
-The first proposed directory is `minimal-factory/`; it should be added only when real code exists.
-
-The longer-term application is a [mission](../missions/README.md), not a claim that the toy coordinator is production-ready.
+The longer-term application is a [mission](../missions/README.md). The local coordinator is a teaching implementation, not a claim of production readiness.

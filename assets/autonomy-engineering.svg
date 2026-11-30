@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Autonomy Engineering</title>
+  <desc id="description">Build systems that keep working. A dark technical cover with a connected execution graph in mint and violet.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1280" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101D2C"/>
+      <stop offset="0.52" stop-color="#0D1522"/>
+      <stop offset="1" stop-color="#11182B"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="translate(1020 218) rotate(90) scale(290 330)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5AD9BA" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#5AD9BA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="65" y1="0" x2="1215" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64D8C0"/>
+      <stop offset="0.55" stop-color="#64D8C0" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#AEA4FF" stop-opacity="0.6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#A7BED5" stroke-opacity="0.045"/>
+    </pattern>
+    <linearGradient id="panel" x1="860" y1="80" x2="1160" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172A39"/>
+      <stop offset="1" stop-color="#101C2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1279" height="459" rx="20" fill="url(#background)" stroke="#27374A"/>
+  <rect x="1" y="1" width="1278" height="458" rx="20" fill="url(#aura)"/>
+  <rect x="1" y="1" width="1278" height="458" rx="20" fill="url(#grid)"/>
+  <path d="M64 66H1216" stroke="url(#accent)"/>
+  <circle cx="70" cy="101" r="4" fill="#64D8C0"/>
+  <text x="86" y="106" fill="#A6BBCD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3">A FIELD GUIDE TO AUTONOMOUS SYSTEMS</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="79" letter-spacing="-3">
+    <text x="60" y="207" fill="#F1F6FA">Autonomy</text>
+    <text x="60" y="294" fill="#64D8C0">Engineering</text>
+  </g>
+  <text x="65" y="345" fill="#B2C1D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="25" letter-spacing="-0.4">Build systems that keep working.</text>
+  <path d="M65 393H612" stroke="#29394A"/>
+  <text x="65" y="423" fill="#7F98AF" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1.6">STATE / EXECUTION / INTELLIGENCE / CONTROL</text>
+  <g stroke="#64D8C0" stroke-opacity="0.11">
+    <circle cx="1006" cy="245" r="170"/>
+    <circle cx="1006" cy="245" r="120" stroke-dasharray="3 9"/>
+    <path d="M805 245H1207M1006 75V415" stroke-dasharray="3 9"/>
+  </g>
+  <g stroke-width="1.5">
+    <path d="M878 142H941Q958 142 958 159V218" stroke="#64D8C0" stroke-opacity="0.6"/>
+    <path d="M1006 218V154Q1006 142 1018 142H1118" stroke="#AEA4FF" stroke-opacity="0.6"/>
+    <path d="M958 272V334Q958 348 944 348H878" stroke="#64D8C0" stroke-opacity="0.6"/>
+    <path d="M1006 272V334Q1006 348 1020 348H1118" stroke="#AEA4FF" stroke-opacity="0.6"/>
+    <path d="M1150 178V312" stroke="#AEA4FF" stroke-opacity="0.3" stroke-dasharray="5 7"/>
+    <path d="M846 178V312" stroke="#64D8C0" stroke-opacity="0.3" stroke-dasharray="5 7"/>
+  </g>
+  <g fill="#0F1E2C" stroke="#3B685F">
+    <rect x="810" y="106" width="72" height="72" rx="16"/>
+    <rect x="810" y="312" width="72" height="72" rx="16"/>
+  </g>
+  <g fill="#181F35" stroke="#5B557C">
+    <rect x="1114" y="106" width="72" height="72" rx="16"/>
+    <rect x="1114" y="312" width="72" height="72" rx="16"/>
+  </g>
+  <rect x="922" y="200" width="120" height="90" rx="20" fill="url(#panel)" stroke="#64D8C0" stroke-opacity="0.75"/>
+  <rect x="929" y="207" width="106" height="76" rx="14" stroke="#64D8C0" stroke-opacity="0.1"/>
+  <g stroke="#64D8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M832 134L846 127L860 134L846 141Z M832 142L846 149L860 142 M832 150L846 157L860 150"/>
+    <path d="M833 348L842 357L860 339"/>
+    <path d="M959 234L969 245L959 256 M980 257H1003"/>
+  </g>
+  <g stroke="#AEA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1137" y="129" width="26" height="26" rx="5"/>
+    <path d="M1145 135V149 M1155 135V149 M1137 137H1131 M1137 147H1131 M1163 137H1169 M1163 147H1169"/>
+    <path d="M1150 332L1164 338V348C1164 357 1150 365 1150 365C1150 365 1136 357 1136 348V338Z"/>
+    <path d="M1144 348L1149 353L1157 343"/>
+  </g>
+  <g fill="#64D8C0">
+    <circle cx="958" cy="181" r="3"/>
+    <circle cx="918" cy="348" r="3"/>
+  </g>
+  <g fill="#AEA4FF">
+    <circle cx="1076" cy="142" r="3"/>
+    <circle cx="1006" cy="315" r="3"/>
+  </g>
+  <text x="981" y="423" text-anchor="middle" fill="#7F98AF" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1.4">LEARN. BUILD. VERIFY.</text>
+</svg>

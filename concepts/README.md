@@ -17,4 +17,4 @@ Each substantial chapter should explain **what the concept is, why it exists, ho
 | Human oversight | When does the system require a person's decision? |
 | Autonomous operations | How do these pieces become a continuously operating system? |
 
-**Status:** This is a curriculum outline, not ten completed chapters. Start with the [Performance Factory case study](../case-studies/openai-performance-factory/README.md) and its [reconstruction proposal](../case-studies/openai-performance-factory/reconstruction.md).
+**Status:** This capability map is an outline, not ten completed standalone chapters. The [teaching syllabus](../syllabus/README.md) now supplies 61 detailed lessons across five disciplines, with labs and assessments. Start with the [Performance Factory case study](../case-studies/openai-performance-factory/README.md) and its [runnable local reconstruction](../implementations/minimal-factory/README.md) to observe the coordination mechanisms.
